@@ -1,0 +1,98 @@
+* {
+    margin: 0;
+    padding: 0;
+    /* Mantive a fonte sem serifa para um visual mais limpo de 'dados' */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    box-sizing: border-box;
+}
+
+body {
+    /* Substituindo o preto do fundo geral por um roxo muito profundo */
+    background-color: #1a0033;
+}
+
+header {
+    /* Substituindo o preto do header por um roxo escuro */
+    background-color: #240046;
+    height: 200px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    border-bottom: 3px solid #4b0082; /* Borda roxa sólida */
+}
+
+.title {
+    margin: 10px;
+    height: 150px;
+    width: 700px;
+    color: #ffffff;
+    font-size: 50px;
+    padding: 20px;
+    border: 4px solid #6a0dad;
+    background-color: #320064;
+    text-align: center;
+}
+
+.header-buttons {
+    display: flex;
+    gap: 10px;
+    margin: 10px;
+    height: 30px;
+    justify-content: center;
+    text-align: center;
+    align-items: center;
+}
+
+.header-buttons button {
+    padding: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    /* Botões roxos */
+    background-color: #320064;
+    color: #ffffff;
+    /* Borda azul mais suave, não neon */
+    border: 2px solid #4682b4; /* Steel Blue */
+    transition: 0.3s;
+}
+
+.header-buttons button:hover {
+    background-color: #4b0082; /* Fica ligeiramente mais claro ao passar o mouse */
+    border-color: #ffffff;
+    /* Removido o brilho no hover */
+}
+
+#lista {
+    height: auto;
+    width: auto;
+    color: #add8e6;
+    padding: 15px;
+    margin: 10px;
+    font-size: 15px;
+}
+
+main {
+    /* Fundo principal roxo profundo */
+    background-color: #1f003d;
+    height: 700px;
+    display: flex;
+    flex-direction: column;
+    padding-top: 10px;
+}
+
+section {
+    /* Blocos de seção em roxo médio para contraste com o fundo */
+    background-color: #0f4285;
+    height: 250px;
+    margin: 10px;
+    margin-bottom: 5px;
+    padding: 20px;
+    font-size: 20px;
+    color: #e0e0e0; /* Texto quase branco para leitura */
+    border: 1px solid #4b0082; /* Borda sutil */
+    border-radius: 4px;
+}
+.visualizar_usuario{
+    height: auto;
+    width: auto;
+}
