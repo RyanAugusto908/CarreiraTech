@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Carreira Tech - Boas Oportunidades</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet" />
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            font-family: 'Montserrat', sans-serif;
+            background-color: #f3f4f6;
+        }
+
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            overflow: hidden;
+            background-color: #f8fafc;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Decorative Background Elements */
+        .bg-shape-1 {
+            position: absolute;
+            top: -150px;
+            right: -50px;
+            width: 600px;
+            height: 600px;
+            background-color: #ede9fe;
+            /* Violet 100 */
+            border-radius: 50%;
+            opacity: 0.5;
+            z-index: 0;
+        }
+
+        .bg-shape-2 {
+            position: absolute;
+            bottom: -100px;
+            left: -100px;
+            width: 500px;
+            height: 500px;
+            background-color: #dbeafe;
+            /* Blue 100 */
+            border-radius: 50%;
+            opacity: 0.5;
+            z-index: 0;
+        }
+
+        .content-wrapper {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            padding: 4rem 5rem;
+        }
+
+        /* Header Section */
+        .header-section {
+            text-align: center;
+            margin-bottom: 3.5rem;
+        }
+
+        .section-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+            font-weight: 700;
+            color: #0ea5e9;
+            /* Sky 500 */
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            background-color: #e0f2fe;
+            /* Sky 100 */
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            margin-bottom: 1.5rem;
+        }
+
+        .main-heading {
+            font-size: 2.75rem;
+            font-weight: 800;
+            color: #1e1b4b;
+            /* Indigo 950 */
+            margin: 0;
+            line-height: 1.2;
+        }
+
+        .sub-heading {
+            font-size: 1.125rem;
+            color: #64748b;
+            margin-top: 1rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Cards Container */
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.5rem;
+            flex: 1;
+            align-items: stretch;
+        }
+
+        /* Opportunity Card */
+        .opp-card {
+            background-color: white;
+            border-radius: 1.5rem;
+            padding: 2.5rem 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.025);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            border-top: 6px solid transparent;
+        }
+
+        .opp-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 30px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        /* Card Variations */
+        .card-ai {
+            border-top-color: #7c3aed;
+        }
+
+        .card-cyber {
+            border-top-color: #2563eb;
+        }
+
+        .card-cloud {
+            border-top-color: #0891b2;
+        }
+
+        .icon-circle {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .card-ai .icon-circle {
+            background-color: #f3e8ff;
+            color: #7c3aed;
+        }
+
+        .card-cyber .icon-circle {
+            background-color: #dbeafe;
+            color: #2563eb;
+        }
+
+        .card-cloud .icon-circle {
+            background-color: #cffafe;
+            color: #0891b2;
+        }
+
+        .opp-card:hover .icon-circle {
+            transform: scale(1.1);
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Tags List */
+        .tags-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem;
+            width: 100%;
+        }
+
+        .tag-pill {
+            padding: 0.5rem 1rem;
+            border-radius: 0.75rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            background-color: #f8fafc;
+            color: #475569;
+            border: 1px solid #e2e8f0;
+        }
+
+        .card-ai .tag-pill {
+            background-color: #faf5ff;
+            border-color: #f3e8ff;
+            color: #6b21a8;
+        }
+
+        .card-cyber .tag-pill {
+            background-color: #eff6ff;
+            border-color: #dbeafe;
+            color: #1e40af;
+        }
+
+        .card-cloud .tag-pill {
+            background-color: #ecfeff;
+            border-color: #cffafe;
+            color: #155e75;
+        }
+
+        /* Bottom Bar */
+        .bottom-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            display: flex;
+        }
+
+        .bar-segment {
+            flex: 1;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="slide-container">
+        <!-- Background Decorations -->
+        <div class="bg-shape-1"></div>
+        <div class="bg-shape-2"></div>
+        <div class="content-wrapper">
+            <!-- Header -->
+            <div class="header-section">
+                <div class="section-tag">
+                    <i class="fas fa-rocket mr-2"></i> Tendências de Mercado
+                </div>
+                <h1 class="main-heading">Boas Oportunidades</h1>
+                <p class="sub-heading">
+                    Focamos nas áreas com maior déficit de profissionais e maiores salários iniciais, garantindo que seu
+                    esforço traga o máximo retorno.
+                </p>
+            </div>
+            <!-- Cards -->
+            <div class="cards-container">
+                <!-- Card 1: AI -->
+                <div class="opp-card card-ai">
+                    <div class="icon-circle">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3 class="card-title">Inteligência Artificial</h3>
+                    <div class="tags-list">
+                        <span class="tag-pill">Machine Learning</span>
+                        <span class="tag-pill">Generative AI</span>
+                        <span class="tag-pill">MLOps</span>
+                        <span class="tag-pill">Data Science</span>
+                    </div>
+                </div>
+                <!-- Card 2: Cybersecurity -->
+                <div class="opp-card card-cyber">
+                    <div class="icon-circle">
+                        <i class="fas fa-shield-halved"></i>
+                    </div>
+                    <h3 class="card-title">Cybersecurity</h3>
+                    <div class="tags-list">
+                        <span class="tag-pill">Defesa Cibernética</span>
+                        <span class="tag-pill">GRC</span>
+                        <span class="tag-pill">Red Team</span>
+                        <span class="tag-pill">Blue Team</span>
+                    </div>
+                </div>
+                <!-- Card 3: Cloud -->
+                <div class="opp-card card-cloud">
+                    <div class="icon-circle">
+                        <i class="fas fa-cloud"></i>
+                    </div>
+                    <h3 class="card-title">Cloud Computing</h3>
+                    <div class="tags-list">
+                        <span class="tag-pill">Arquitetura de Nuvem</span>
+                        <span class="tag-pill">DevOps</span>
+                        <span class="tag-pill">FinOps</span>
+                        <span class="tag-pill">SRE</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Footer Brand Line -->
+        <div class="bottom-bar">
+            <div class="bar-segment" style="background-color: #7c3aed;"></div>
+            <div class="bar-segment" style="background-color: #6366f1;"></div>
+            <div class="bar-segment" style="background-color: #3b82f6;"></div>
+            <div class="bar-segment" style="background-color: #06b6d4;"></div>
+        </div>
+    </div>
+</body>
+
+</html>

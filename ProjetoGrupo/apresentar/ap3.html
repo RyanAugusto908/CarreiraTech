@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Carreira Tech - A Solução</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet" />
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            font-family: 'Montserrat', sans-serif;
+            background-color: #f3f4f6;
+        }
+
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            overflow: hidden;
+            background-color: #f8fafc;
+            /* Very light slate */
+            display: flex;
+            flex-direction: column;
+            color: #1e293b;
+        }
+
+        /* Decorative Background Elements */
+        .blob-1 {
+            position: absolute;
+            top: -150px;
+            right: -100px;
+            width: 650px;
+            height: 650px;
+            background-color: #dbeafe;
+            /* Light Blue */
+            border-radius: 50%;
+            opacity: 0.5;
+            z-index: 0;
+        }
+
+        .blob-2 {
+            position: absolute;
+            bottom: -80px;
+            left: -80px;
+            width: 500px;
+            height: 500px;
+            background-color: #ede9fe;
+            /* Light Violet */
+            border-radius: 50%;
+            opacity: 0.6;
+            z-index: 0;
+        }
+
+        /* Content Areas */
+        .content-wrapper {
+            position: relative;
+            z-index: 10;
+            flex: 1;
+            display: flex;
+            padding: 4rem 5rem;
+            gap: 5rem;
+        }
+
+        .left-col {
+            flex: 0 0 38%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .right-col {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            gap: 2rem;
+            align-content: center;
+        }
+
+        /* Typography */
+        .section-tag {
+            font-size: 0.875rem;
+            font-weight: 700;
+            color: #4f46e5;
+            /* Indigo for Solution context */
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            background-color: #e0e7ff;
+            width: fit-content;
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+        }
+
+        .main-heading {
+            font-size: 2.25rem;
+            /* Slightly smaller to fit long text */
+            font-weight: 800;
+            line-height: 1.25;
+            color: #1e1b4b;
+            /* Deep Indigo */
+            margin-bottom: 1.5rem;
+        }
+
+        .subtitle {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #2563eb;
+            /* Blue-600 */
+            margin-bottom: 0.75rem;
+        }
+
+        .description {
+            font-size: 1.125rem;
+            line-height: 1.6;
+            color: #475569;
+        }
+
+        /* Cards */
+        .solution-card {
+            background-color: #ffffff;
+            border-radius: 1rem;
+            padding: 1.75rem;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+            border-top: 6px solid #6366f1;
+            /* Indigo default */
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            transition: transform 0.3s ease;
+        }
+
+        .solution-card.primary {
+            border-top-color: #7c3aed;
+        }
+
+        /* Purple */
+        .solution-card.secondary {
+            border-top-color: #3b82f6;
+        }
+
+        /* Blue */
+        .solution-card.accent {
+            border-top-color: #06b6d4;
+        }
+
+        /* Cyan */
+        .solution-card.highlight {
+            border-top-color: #8b5cf6;
+        }
+
+        /* Violet */
+
+        .card-icon-wrapper {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .primary .card-icon-wrapper {
+            background-color: #f3e8ff;
+            color: #7c3aed;
+        }
+
+        .secondary .card-icon-wrapper {
+            background-color: #dbeafe;
+            color: #2563eb;
+        }
+
+        .accent .card-icon-wrapper {
+            background-color: #cffafe;
+            color: #0891b2;
+        }
+
+        .highlight .card-icon-wrapper {
+            background-color: #ede9fe;
+            color: #8b5cf6;
+        }
+
+        .card-title {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-text {
+            font-size: 0.95rem;
+            color: #64748b;
+            line-height: 1.5;
+        }
+
+        /* Bottom Decoration */
+        .bottom-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            display: flex;
+        }
+
+        .bar-segment {
+            flex: 1;
+        }
+
+        .bg-purple-dark {
+            background-color: #4c1d95;
+        }
+
+        .bg-purple {
+            background-color: #7c3aed;
+        }
+
+        .bg-blue {
+            background-color: #3b82f6;
+        }
+
+        .bg-blue-light {
+            background-color: #60a5fa;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="slide-container">
+        <!-- Background -->
+        <div class="blob-1"></div>
+        <div class="blob-2"></div>
+        <div class="content-wrapper">
+            <!-- Left Column: Title & Intro -->
+            <div class="left-col">
+                <div class="section-tag">
+                    <i class="fas fa-check-circle"></i> A SOLUÇÃO: CARREIRA TECH
+                </div>
+                <h1 class="main-heading">
+                    Descubra rotas de aprendizado, carreiras em alta e habilidades demandadas.
+                </h1>
+                <p class="subtitle">
+                    Foco Direcionado para seu sucesso
+                </p>
+                <p class="description">
+                    Transformamos a complexidade do mercado de TI em um caminho claro e estruturado, conectando você às
+                    oportunidades reais.
+                </p>
+                <div style="margin-top: 2.5rem;">
+                    <!-- Direction/Arrow Graphic -->
+                    <svg fill="none" height="60" viewbox="0 0 200 60" width="200" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M10 30H160" stroke="#cbd5e1" stroke-linecap="round" stroke-width="4"></path>
+                        <path d="M160 30L140 10" stroke="#cbd5e1" stroke-linecap="round" stroke-width="4"></path>
+                        <path d="M160 30L140 50" stroke="#cbd5e1" stroke-linecap="round" stroke-width="4"></path>
+                        <circle cx="10" cy="30" fill="#6366f1" r="6"></circle>
+                        <circle cx="160" cy="30" fill="#3b82f6" r="6"></circle>
+                    </svg>
+                </div>
+            </div>
+            <!-- Right Column: 4 Cards Grid -->
+            <div class="right-col">
+                <!-- Card 1: Curadoria -->
+                <div class="solution-card primary">
+                    <div class="card-icon-wrapper">
+                        <i class="fas fa-filter"></i>
+                    </div>
+                    <div>
+                        <h3 class="card-title">Curadoria de Conteúdo</h3>
+                        <p class="card-text">Material selecionado por especialistas, organizado por carreira e nível de
+                            senioridade.</p>
+                    </div>
+                </div>
+                <!-- Card 2: Roadmaps -->
+                <div class="solution-card secondary">
+                    <div class="card-icon-wrapper">
+                        <i class="fas fa-map-location-dot"></i>
+                    </div>
+                    <div>
+                        <h3 class="card-title">Roadmaps Claros</h3>
+                        <p class="card-text">Trilhas de aprendizado passo a passo, estruturadas e mensuráveis.</p>
+                    </div>
+                </div>
+                <!-- Card 3: Acompanhamento -->
+                <div class="solution-card highlight">
+                    <div class="card-icon-wrapper">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div>
+                        <h3 class="card-title">Acompanhamento</h3>
+                        <p class="card-text">Monitoramento constante da sua evolução, conquistas e atingimento de metas.
+                        </p>
+                    </div>
+                </div>
+                <!-- Card 4: Comunidade -->
+                <div class="solution-card accent">
+                    <div class="card-icon-wrapper">
+                        <i class="fas fa-users-viewfinder"></i>
+                    </div>
+                    <div>
+                        <h3 class="card-title">Comunidade &amp; Recursos</h3>
+                        <p class="card-text">Networking, mentorias e ferramentas práticas para acelerar seu
+                            desenvolvimento.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Footer Brand Line -->
+        <div class="bottom-bar">
+            <div class="bar-segment bg-purple-dark"></div>
+            <div class="bar-segment bg-purple"></div>
+            <div class="bar-segment bg-blue"></div>
+            <div class="bar-segment bg-blue-light"></div>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Carreira Tech - Caminhos para Sua Carreira</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet" />
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            font-family: 'Montserrat', sans-serif;
+            background-color: #f3f4f6;
+        }
+
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            overflow: hidden;
+            background-color: #f8fafc;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Decorative Background Elements */
+        .bg-blob-1 {
+            position: absolute;
+            top: -100px;
+            left: -100px;
+            width: 600px;
+            height: 600px;
+            background-color: #f3e8ff;
+            /* Purple 100 */
+            border-radius: 50%;
+            opacity: 0.5;
+            z-index: 0;
+        }
+
+        .bg-blob-2 {
+            position: absolute;
+            bottom: -100px;
+            right: -100px;
+            width: 500px;
+            height: 500px;
+            background-color: #dbeafe;
+            /* Blue 100 */
+            border-radius: 50%;
+            opacity: 0.5;
+            z-index: 0;
+        }
+
+        .content-wrapper {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            padding: 4rem 5rem;
+        }
+
+        /* Header Section */
+        .header-section {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+            font-weight: 700;
+            color: #7c3aed;
+            /* Violet 600 */
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            background-color: #ede9fe;
+            /* Violet 100 */
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            margin-bottom: 1.5rem;
+        }
+
+        .main-heading {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #1e1b4b;
+            /* Indigo 950 */
+            margin: 0;
+            line-height: 1.2;
+        }
+
+        /* Timeline Container */
+        .timeline-wrapper {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 0 1rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Timeline Progress Bar */
+        .timeline-bar-bg {
+            position: absolute;
+            top: 50px;
+            /* Center with circle (100px height / 2) */
+            left: 50px;
+            /* Start center of first item */
+            right: 50px;
+            /* End center of last item */
+            height: 8px;
+            background-color: #e2e8f0;
+            /* Slate 200 */
+            border-radius: 4px;
+            z-index: 0;
+        }
+
+        .timeline-bar-fill {
+            position: absolute;
+            top: 50px;
+            left: 50px;
+            width: 92%;
+            /* Simulate full progress */
+            height: 8px;
+            background-color: #7c3aed;
+            /* Fallback color */
+            /* Simulated gradient via solid segments if needed, but using solid color as per instruction */
+            /* Using solid color to avoid gradient issues */
+            border-radius: 4px;
+            z-index: 0;
+        }
+
+        /* Steps Layout */
+        .steps-container {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            position: relative;
+            z-index: 2;
+        }
+
+        .step-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            flex: 1;
+            max-width: 250px;
+            position: relative;
+        }
+
+        /* Step Marker */
+        .step-marker-container {
+            position: relative;
+            width: 100px;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .step-circle {
+            width: 80px;
+            height: 80px;
+            background-color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: #64748b;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            border: 4px solid white;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 5;
+        }
+
+        .step-number {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 32px;
+            height: 32px;
+            background-color: #94a3b8;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.875rem;
+            border: 3px solid #f8fafc;
+            z-index: 10;
+        }
+
+        /* Active/Colored States */
+        .step-item.active .step-circle {
+            transform: scale(1.1);
+            color: white;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Step 1: Purple */
+        .step-item.step-1 .step-circle {
+            background-color: #7c3aed;
+            border-color: #ede9fe;
+        }
+
+        .step-item.step-1 .step-number {
+            background-color: #5b21b6;
+        }
+
+        /* Step 2: Indigo */
+        .step-item.step-2 .step-circle {
+            background-color: #4f46e5;
+            border-color: #e0e7ff;
+        }
+
+        .step-item.step-2 .step-number {
+            background-color: #312e81;
+        }
+
+        /* Step 3: Blue */
+        .step-item.step-3 .step-circle {
+            background-color: #2563eb;
+            border-color: #dbeafe;
+        }
+
+        .step-item.step-3 .step-number {
+            background-color: #1e3a8a;
+        }
+
+        /* Step 4: Sky */
+        .step-item.step-4 .step-circle {
+            background-color: #0ea5e9;
+            border-color: #e0f2fe;
+        }
+
+        .step-item.step-4 .step-number {
+            background-color: #0c4a6e;
+        }
+
+        /* Content */
+        .step-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+            line-height: 1.2;
+        }
+
+        .step-desc {
+            font-size: 0.95rem;
+            color: #64748b;
+            line-height: 1.5;
+            padding: 0 0.5rem;
+        }
+
+        /* Arrow Decorations between steps */
+        .connector-arrow {
+            position: absolute;
+            top: 50px;
+            right: -50%;
+            /* Center between items */
+            transform: translate(50%, -50%);
+            color: #cbd5e1;
+            font-size: 1.5rem;
+            z-index: 1;
+        }
+
+        /* Footer Brand Line */
+        .bottom-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            display: flex;
+        }
+
+        .bar-segment {
+            flex: 1;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="slide-container">
+        <!-- Background Decorations -->
+        <div class="bg-blob-1"></div>
+        <div class="bg-blob-2"></div>
+        <div class="content-wrapper">
+            <!-- Header -->
+            <div class="header-section">
+                <div class="section-tag">
+                    <i class="fas fa-map mr-2"></i> Sua Jornada
+                </div>
+                <h1 class="main-heading">Caminhos para Sua Carreira</h1>
+            </div>
+            <!-- Timeline Diagram -->
+            <div class="timeline-wrapper">
+                <!-- Connecting Line Background -->
+                <div class="timeline-bar-bg"></div>
+                <!-- Progress Line -->
+                <div class="timeline-bar-fill"></div>
+                <div class="steps-container">
+                    <!-- Step 1 -->
+                    <div class="step-item active step-1">
+                        <div class="step-marker-container">
+                            <div class="step-circle">
+                                <i class="fas fa-bullseye"></i>
+                            </div>
+                            <div class="step-number">1</div>
+                        </div>
+                        <div class="step-content">
+                            <h3 class="step-title">Escolha sua Área</h3>
+                            <p class="step-desc">
+                                Defina seu foco: Front-end, Back-end, Dados ou Segurança.
+                            </p>
+                        </div>
+                    </div>
+                    <!-- Step 2 -->
+                    <div class="step-item active step-2">
+                        <div class="step-marker-container">
+                            <div class="step-circle">
+                                <i class="fas fa-map-signs"></i>
+                            </div>
+                            <div class="step-number">2</div>
+                        </div>
+                        <div class="step-content">
+                            <h3 class="step-title">Siga o Roadmap</h3>
+                            <p class="step-desc">
+                                Acesse trilhas de estudo estruturadas passo a passo.
+                            </p>
+                        </div>
+                    </div>
+                    <!-- Step 3 -->
+                    <div class="step-item active step-3">
+                        <div class="step-marker-container">
+                            <div class="step-circle">
+                                <i class="fas fa-seedling"></i>
+                            </div>
+                            <div class="step-number">3</div>
+                        </div>
+                        <div class="step-content">
+                            <h3 class="step-title">Desenvolva Skills</h3>
+                            <p class="step-desc">
+                                Pratique com projetos reais e consolide seu portfólio.
+                            </p>
+                        </div>
+                    </div>
+                    <!-- Step 4 -->
+                    <div class="step-item active step-4">
+                        <div class="step-marker-container">
+                            <div class="step-circle">
+                                <i class="fas fa-trophy"></i>
+                            </div>
+                            <div class="step-number">4</div>
+                        </div>
+                        <div class="step-content">
+                            <h3 class="step-title">Conquiste a Vaga</h3>
+                            <p class="step-desc">
+                                Prepare-se para entrevistas e entre no mercado.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Footer Brand Line -->
+        <div class="bottom-bar">
+            <div class="bar-segment" style="background-color: #7c3aed;"></div>
+            <div class="bar-segment" style="background-color: #4f46e5;"></div>
+            <div class="bar-segment" style="background-color: #2563eb;"></div>
+            <div class="bar-segment" style="background-color: #0ea5e9;"></div>
+        </div>
+    </div>
+</body>
+
+</html>

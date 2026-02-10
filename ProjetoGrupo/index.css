@@ -1,0 +1,344 @@
+/* --- Variáveis de Cores (Paleta Dark Tech) --- */
+:root {
+    --bg-body: #0f172a;        /* Azul muito escuro */
+    --bg-menu: #1e293b;        /* Azul acinzentado */
+    --primary: #6366f1;        /* Roxo indigo vibrante */
+    --secondary: #3b82f6;      /* Azul vibrante */
+    --text-main: #f1f5f9;      /* Branco gelo */
+    --text-muted: #94a3b8;     /* Cinza claro */
+    --card-bg: #1e293b;
+    --card-hover: #334155;
+    --gradient-hero: linear-gradient(90deg, #470288 0%, #2e0854 100%);;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif; /* Fonte moderna */
+}
+
+body {
+    display: flex;
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    min-height: 100vh;
+}
+
+/* --- Menu Lateral --- */
+.menu {
+    width: 280px;
+    background-color: var(--bg-menu);
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    border-right: 1px solid #334155;
+    box-shadow: 4px 0 15px rgba(0,0,0,0.3);
+    z-index: 1000;
+}
+
+.titulo_menu {
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.titulo_icon img.logo-img {
+    width: 50px;
+    height: auto;
+    margin-bottom: 10px;
+}
+
+.titulo_icon h2 {
+    font-size: 22px;
+    color: var(--text-main);
+    font-weight: 700;
+}
+
+.subtitulo p {
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.menu_lista {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.lista_topicos a {
+    text-decoration: none;
+    color: var(--text-muted);
+    padding: 15px 20px;
+    border-radius: 12px;
+    display: flex; /* Para alinhar icone e texto */
+    align-items: center;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+/* Espaço entre o ícone e o texto */
+.lista_topicos a i {
+    margin-right: 12px;
+    font-size: 1.1rem;
+    width: 20px; /* Garante alinhamento mesmo com icones diferentes */
+    text-align: center;
+}
+
+.lista_topicos a:hover {
+    background: linear-gradient(90deg, #470288 0%, #2e0854 100%);
+    color: white;
+    transform: translateX(5px);
+    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+}
+
+/* --- Conteúdo Principal (Main) --- */
+main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+
+/* Hero Section (Topo) */
+.main_superior {
+    height: 60vh;
+    background: var(--gradient-hero);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    position: relative;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+
+.container-texto-hero {
+    max-width: 800px;
+    z-index: 2;
+}
+
+.titulo_conteudo {
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    background: linear-gradient(to right, #fff, #94a3b8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.subtitulo_conteudo {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+.cta-button {
+    padding: 15px 40px;
+    background-color: var(--secondary);
+    color: white;
+    border: none;
+    border-radius: 30px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.cta-button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+}
+
+/* Área Inferior (Cards e Texto) */
+.main_inferior {
+    padding: 50px;
+    background-color: var(--bg-body);
+    background-image: linear-gradient(rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.9)), url('../img/codigo_background.png');
+    background-size: cover;
+    background-attachment: fixed;
+}
+
+/* Grid de Estatísticas */
+.grafico_topico {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-top: -80px;
+    margin-bottom: 50px;
+    position: relative;
+    z-index: 10;
+}
+
+.grafico_caixa {
+    background-color: var(--card-bg);
+    padding: 30px;
+    border-radius: 16px;
+    text-align: center;
+    border: 1px solid #334155;
+    transition: transform 0.3s, border-color 0.3s;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.grafico_caixa:hover {
+    transform: translateY(-10px);
+    border-color: var(--primary);
+}
+
+.grafico_caixa img {
+    max-width: 60px;
+    height: auto;
+    margin-bottom: 15px;
+    filter: drop-shadow(0 0 5px rgba(255,255,255,0.1));
+}
+
+.grafico_caixa h3 {
+    color: var(--secondary);
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+}
+
+.grafico_caixa p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+/* Divisores e Títulos de Seção */
+.texto_divisor {
+    text-align: center;
+    margin: 60px 0 30px;
+}
+
+.texto_divisor h2 {
+    font-size: 2rem;
+    color: var(--text-main);
+    font-weight: 600;
+}
+
+/* Progresso / Trilhas */
+.progresso {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 60px;
+}
+
+.card-area {
+    flex: 1;
+    min-width: 250px;
+    background-color: var(--card-bg);
+    padding: 30px;
+    border-radius: 12px;
+    border-left: 4px solid var(--primary);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.card-area h3 {
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+    color: var(--text-main);
+}
+.card-area img{
+    max-width: 400px;
+    object-fit: cover;
+}
+
+.card-area p {
+    color: var(--text-muted);
+}
+
+/* Texto Final (Artigos) */
+.texto_final {
+    display: flex;
+    justify-content: center;
+}
+
+.final_conteudo {
+    max-width: 900px;
+    width: 100%;
+    background-color: rgba(30, 41, 59, 0.8); /* Fundo semi-transparente */
+    padding: 40px;
+    border-radius: 20px;
+    border: 1px solid #334155;
+    backdrop-filter: blur(10px); /* Efeito de vidro */
+}
+
+.final_conteudo article {
+    margin-bottom: 40px;
+    border-bottom: 1px solid #334155;
+    padding-bottom: 20px;
+}
+
+.final_conteudo article:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.final_conteudo h1 {
+    font-size: 1.8rem;
+    color: var(--secondary);
+    margin-bottom: 15px;
+}
+
+.final_conteudo p {
+    color: var(--text-muted);
+    line-height: 1.8;
+    text-align: justify;
+}
+
+/* Rodapé */
+footer {
+    text-align: center;
+    padding: 20px;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    background-color: var(--bg-menu);
+    border-top: 1px solid #334155;
+    margin-top: auto;
+}
+
+/* Responsividade Básica */
+@media (max-width: 768px) {
+    body {
+        flex-direction: column;
+    }
+    .menu {
+        width: 100%;
+        height: auto;
+        position: relative;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .menu_lista {
+        display: none; /* Em mobile simplificado, esconde lista ou faz menu hamburger */
+    }
+    .titulo_menu {
+        margin-bottom: 0;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    .main_superior {
+        height: auto;
+        padding: 60px 20px;
+    }
+    .grafico_topico {
+        margin-top: 0;
+    }
+    footer {
+        width: 100%;
+    }
+}

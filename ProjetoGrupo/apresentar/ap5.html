@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Carreira Tech - Mercado Aquecido</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            font-family: 'Montserrat', sans-serif;
+            background-color: #f3f4f6;
+        }
+
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            overflow: hidden;
+            background-color: #f8fafc;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Decorative Elements */
+        .bg-circle-1 {
+            position: absolute;
+            top: -100px;
+            left: -100px;
+            width: 500px;
+            height: 500px;
+            background-color: #f3e8ff;
+            /* Light Purple */
+            border-radius: 50%;
+            opacity: 0.6;
+            z-index: 0;
+        }
+
+        .bg-circle-2 {
+            position: absolute;
+            bottom: -150px;
+            right: -50px;
+            width: 600px;
+            height: 600px;
+            background-color: #e0e7ff;
+            /* Light Blue */
+            border-radius: 50%;
+            opacity: 0.5;
+            z-index: 0;
+        }
+
+        .grid-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            /* Kept mainly for pattern, if it fails renderer it falls back to transparent usually, but prompt asked no gradients. Replacing with SVG pattern below. */
+            background-size: 30px 30px;
+            opacity: 0.3;
+            z-index: 0;
+            display: none;
+            /* Disabling CSS gradient pattern */
+        }
+
+        /* SVG Grid Pattern Replacement */
+        .svg-grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            opacity: 0.4;
+        }
+
+        .content-wrapper {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            height: 100%;
+            padding: 4rem 5rem;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        /* Left Column */
+        .left-col {
+            flex: 0 0 35%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .section-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+            font-weight: 700;
+            color: #2563eb;
+            /* Blue 600 */
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            background-color: #dbeafe;
+            /* Blue 100 */
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            align-self: flex-start;
+            margin-bottom: 2rem;
+        }
+
+        .stat-container {
+            margin-bottom: 1.5rem;
+        }
+
+        .big-stat {
+            font-size: 7rem;
+            font-weight: 800;
+            line-height: 1;
+            color: #1e1b4b;
+            /* Indigo 950 */
+            letter-spacing: -0.04em;
+            display: flex;
+            align-items: baseline;
+        }
+
+        .stat-symbol {
+            font-size: 4rem;
+            color: #7c3aed;
+            /* Violet 600 */
+            margin-right: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #7c3aed;
+            margin-left: 1rem;
+        }
+
+        .main-heading {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #334155;
+            margin-bottom: 1.5rem;
+            line-height: 1.3;
+        }
+
+        .description {
+            font-size: 1.125rem;
+            line-height: 1.6;
+            color: #64748b;
+            border-left: 4px solid #3b82f6;
+            padding-left: 1.5rem;
+        }
+
+        /* Right Column (Chart) */
+        .right-col {
+            flex: 1;
+            background-color: white;
+            border-radius: 1.5rem;
+            padding: 2rem;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            height: 500px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .chart-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: #475569;
+        }
+
+        .chart-legend-custom {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.875rem;
+            color: #64748b;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .chart-container {
+            flex: 1;
+            position: relative;
+            width: 100%;
+        }
+
+        /* Bottom Bar */
+        .bottom-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background-color: #1e1b4b;
+            display: flex;
+        }
+
+        .bar-color {
+            flex: 1;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="slide-container">
+        <!-- Background Pattern (SVG) -->
+        <svg class="svg-grid" height="100%" width="100%" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <pattern height="40" id="grid" patternunits="userSpaceOnUse" width="40">
+                    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#cbd5e1" stroke-width="1"></path>
+                </pattern>
+            </defs>
+            <rect fill="url(#grid)" height="100%" width="100%"></rect>
+        </svg>
+        <!-- Blobs -->
+        <div class="bg-circle-1"></div>
+        <div class="bg-circle-2"></div>
+        <div class="content-wrapper">
+            <!-- Left Side: Stats and Narrative -->
+            <div class="left-col">
+                <div class="section-tag">
+                    <i class="fas fa-arrow-trend-up"></i> Mercado Aquecido
+                </div>
+                <div class="stat-container">
+                    <div class="big-stat">
+                        <span class="stat-symbol">+</span>15<span class="stat-label">% ao ano</span>
+                    </div>
+                </div>
+                <h1 class="main-heading">
+                    Expansão Contínua do Setor Tecnológico
+                </h1>
+                <div class="description">
+                    <p>
+                        O mercado de TI mantém um ritmo de crescimento acelerado, impulsionado pela
+                        <strong>transformação digital</strong> global e a rápida adoção de <strong>Inteligência
+                            Artificial</strong> nas empresas.
+                    </p>
+                </div>
+                <div style="margin-top: 3rem; display: flex; gap: 1.5rem;">
+                    <div style="display: flex; align-items: center; gap: 0.75rem;">
+                        <div
+                            style="width: 48px; height: 48px; background-color: white; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #7c3aed; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <span style="font-weight: 600; color: #475569;">Impulso IA</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 0.75rem;">
+                        <div
+                            style="width: 48px; height: 48px; background-color: white; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #3b82f6; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <span style="font-weight: 600; color: #475569;">Global</span>
+                    </div>
+                </div>
+            </div>
+            <!-- Right Side: Chart -->
+            <div class="right-col">
+                <div class="chart-header">
+                    <h3 class="chart-title">Evolução de Mercado (2019-2026)</h3>
+                    <div class="chart-legend-custom">
+                        <div class="legend-item">
+                            <div class="dot" style="background-color: #7c3aed;"></div>
+                            <span>Crescimento</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="dot" style="background-color: #cbd5e1;"></div>
+                            <span>Projeção</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="growthChart"></canvas>
+                </div>
+            </div>
+        </div>
+        <!-- Footer Bar -->
+        <div class="bottom-bar">
+            <div class="bar-color" style="background-color: #7c3aed;"></div>
+            <div class="bar-color" style="background-color: #3b82f6;"></div>
+        </div>
+    </div>
+    <script>
+        const ctx = document.getElementById('growthChart').getContext('2d');
+
+        // Gradient fill setup (Canvas API, not CSS)
+        const gradient = ctx.createLinearGradient(0, 0, 0, 400);
+        gradient.addColorStop(0, 'rgba(124, 58, 237, 0.4)'); // Purple with opacity
+        gradient.addColorStop(1, 'rgba(124, 58, 237, 0.0)'); // Transparent
+
+        const growthChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026'],
+                datasets: [{
+                    label: 'Índice de Crescimento',
+                    data: [100, 112, 128, 145, 165, 190, 218, 250],
+                    borderColor: '#7c3aed', // Violet 600
+                    backgroundColor: gradient,
+                    borderWidth: 4,
+                    pointBackgroundColor: '#ffffff',
+                    pointBorderColor: '#7c3aed',
+                    pointBorderWidth: 3,
+                    pointRadius: 6,
+                    pointHoverRadius: 8,
+                    fill: true,
+                    tension: 0.4 // Smooth curves
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        backgroundColor: '#1e1b4b',
+                        titleColor: '#fff',
+                        bodyColor: '#fff',
+                        padding: 12,
+                        cornerRadius: 8,
+                        displayColors: false,
+                        callbacks: {
+                            label: function (context) {
+                                return 'Índice: ' + context.parsed.y;
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: false,
+                        grid: {
+                            color: '#f1f5f9',
+                            borderDash: [5, 5]
+                        },
+                        ticks: {
+                            display: false // Hide y-axis numbers for cleaner look
+                        },
+                        border: {
+                            display: false
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false
+                        },
+                        ticks: {
+                            color: '#64748b',
+                            font: {
+                                family: "'Montserrat', sans-serif",
+                                size: 12,
+                                weight: '600'
+                            }
+                        },
+                        border: {
+                            display: false
+                        }
+                    }
+                },
+                animation: {
+                    duration: 2000,
+                    easing: 'easeOutQuart'
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>

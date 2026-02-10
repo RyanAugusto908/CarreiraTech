@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Carreira Tech - Alta Demanda</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            font-family: 'Montserrat', sans-serif;
+            background-color: #f3f4f6;
+        }
+
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            overflow: hidden;
+            background-color: #f8fafc;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Decorative Elements */
+        .bg-shape-top {
+            position: absolute;
+            top: -120px;
+            right: -100px;
+            width: 500px;
+            height: 500px;
+            background-color: #e0e7ff;
+            /* Indigo 100 */
+            border-radius: 50%;
+            opacity: 0.5;
+            z-index: 0;
+        }
+
+        .bg-shape-bottom {
+            position: absolute;
+            bottom: -80px;
+            left: -80px;
+            width: 400px;
+            height: 400px;
+            background-color: #f3e8ff;
+            /* Purple 100 */
+            border-radius: 50%;
+            opacity: 0.6;
+            z-index: 0;
+        }
+
+        .content-wrapper {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            height: 100%;
+            padding: 3rem 4rem;
+            gap: 3rem;
+        }
+
+        /* Left Column: Stats & Info */
+        .left-col {
+            flex: 0 0 40%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .section-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+            font-weight: 700;
+            color: #d946ef;
+            /* Fuchsia 500 */
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            background-color: #fae8ff;
+            /* Fuchsia 100 */
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            align-self: flex-start;
+            margin-bottom: 2rem;
+        }
+
+        .big-stat-block {
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .stat-number {
+            font-size: 5.5rem;
+            font-weight: 800;
+            line-height: 1;
+            color: #1e1b4b;
+            /* Indigo 950 */
+            letter-spacing: -0.03em;
+            display: block;
+        }
+
+        .stat-highlight {
+            color: #7c3aed;
+            /* Violet 600 */
+        }
+
+        .stat-label {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #475569;
+            margin-top: 0.5rem;
+            display: block;
+        }
+
+        .info-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            background-color: white;
+            padding: 1.25rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid #3b82f6;
+        }
+
+        .info-item.accent {
+            border-left-color: #7c3aed;
+        }
+
+        .item-icon {
+            width: 40px;
+            height: 40px;
+            background-color: #eff6ff;
+            color: #3b82f6;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.125rem;
+            flex-shrink: 0;
+        }
+
+        .accent .item-icon {
+            background-color: #f3e8ff;
+            color: #7c3aed;
+        }
+
+        .item-content h4 {
+            margin: 0 0 0.25rem 0;
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        .item-content p {
+            margin: 0;
+            font-size: 0.95rem;
+            color: #64748b;
+            line-height: 1.4;
+        }
+
+        /* Right Column: Map */
+        .right-col {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background-color: white;
+            border-radius: 1.5rem;
+            overflow: hidden;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            position: relative;
+            border: 4px solid white;
+        }
+
+        #map {
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        /* Map Custom Overlay */
+        .map-overlay {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 1rem;
+            border-radius: 0.75rem;
+            z-index: 500;
+            /* Above Leaflet controls */
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            max-width: 250px;
+        }
+
+        .overlay-title {
+            font-size: 0.875rem;
+            font-weight: 700;
+            color: #334155;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .overlay-text {
+            font-size: 0.75rem;
+            color: #64748b;
+            line-height: 1.4;
+        }
+
+        /* Pulsing Marker CSS */
+        .pulsing-marker {
+            width: 20px;
+            height: 20px;
+            background-color: #7c3aed;
+            border-radius: 50%;
+            position: relative;
+            border: 3px solid #fff;
+            box-shadow: 0 0 0 2px #7c3aed;
+        }
+
+        .pulsing-marker::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background-color: #7c3aed;
+            opacity: 0.6;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 0.6;
+            }
+
+            70% {
+                transform: translate(-50%, -50%) scale(3);
+                opacity: 0;
+            }
+
+            100% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 0;
+            }
+        }
+
+        .marker-blue .pulsing-marker {
+            background-color: #3b82f6;
+            box-shadow: 0 0 0 2px #3b82f6;
+        }
+
+        .marker-blue .pulsing-marker::after {
+            background-color: #3b82f6;
+        }
+
+        /* Bottom Brand Bar */
+        .bottom-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            display: flex;
+        }
+
+        .bar-segment {
+            flex: 1;
+        }
+    </style>
+    </link>
+</head>
+
+<body>
+    <div class="slide-container">
+        <!-- Background Decorations -->
+        <div class="bg-shape-top"></div>
+        <div class="bg-shape-bottom"></div>
+        <div class="content-wrapper">
+            <!-- Left Side -->
+            <div class="left-col">
+                <div class="section-tag">
+                    <i class="fas fa-bullhorn"></i> Alta Demanda
+                </div>
+                <div class="big-stat-block">
+                    <span class="stat-number"><span class="stat-highlight">+</span>100k</span>
+                    <span class="stat-label">Vagas Abertas no Brasil</span>
+                </div>
+                <div class="info-list">
+                    <div class="info-item accent">
+                        <div class="item-icon">
+                            <i class="fas fa-user-xmark"></i>
+                        </div>
+                        <div class="item-content">
+                            <h4>Escassez de Talentos</h4>
+                            <p>As empresas disputam profissionais qualificados, gerando valorização salarial imediata.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="item-icon">
+                            <i class="fas fa-laptop-house"></i>
+                        </div>
+                        <div class="item-content">
+                            <h4>Remoto &amp; Híbrido</h4>
+                            <p>Mora no interior? Sem problemas. 70% das vagas oferecem flexibilidade geográfica.</p>
+                        </div>
+                    </div>
+                    <div class="info-item accent">
+                        <div class="item-icon">
+                            <i class="fas fa-map-location-dot"></i>
+                        </div>
+                        <div class="item-content">
+                            <h4>Oportunidades Nacionais</h4>
+                            <p>Vagas não estão mais limitadas às capitais. O mercado é nacional e global.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Right Side: Map -->
+            <div class="right-col">
+                <div id="map"></div>
+                <!-- Custom Legend/Overlay -->
+                <div class="map-overlay">
+                    <div class="overlay-title">
+                        <i class="fas fa-layer-group" style="color: #7c3aed;"></i>
+                        Hubs de Tecnologia
+                    </div>
+                    <p class="overlay-text">
+                        Concentração de oportunidades e vagas 100% remotas disponíveis em todo o território.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <!-- Footer Brand Line -->
+        <div class="bottom-bar">
+            <div class="bar-segment" style="background-color: #7c3aed;"></div>
+            <div class="bar-segment" style="background-color: #6366f1;"></div>
+            <div class="bar-segment" style="background-color: #3b82f6;"></div>
+        </div>
+    </div>
+    <script>
+        // Initialize Leaflet Map
+        // Center mostly on Brazil
+        const map = L.map('map', {
+            zoomControl: false, // Cleaner look
+            attributionControl: false,
+            dragging: false, // Static look for presentation
+            scrollWheelZoom: false,
+            doubleClickZoom: false
+        }).setView([-15.793889, -52.882778], 4);
+
+        // CartoDB Positron Tiles (Clean, light)
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+            maxZoom: 19
+        }).addTo(map);
+
+        // Custom Icon Factory
+        function createPulsingIcon(colorClass) {
+            return L.divIcon({
+                className: colorClass, // 'marker-purple' or 'marker-blue'
+                html: '<div class="pulsing-marker"></div>',
+                iconSize: [20, 20],
+                iconAnchor: [10, 10]
+            });
+        }
+
+        // Coordinates for major tech hubs in Brazil
+        const hubs = [
+            { coords: [-23.5505, -46.6333], type: 'marker-purple' }, // SP
+            { coords: [-22.9068, -43.1729], type: 'marker-blue' },   // RJ
+            { coords: [-19.9167, -43.9345], type: 'marker-purple' }, // BH
+            { coords: [-25.4284, -49.2733], type: 'marker-blue' },   // Curitiba
+            { coords: [-30.0346, -51.2177], type: 'marker-purple' }, // Porto Alegre
+            { coords: [-27.5954, -48.5480], type: 'marker-purple' }, // Florianopolis
+            { coords: [-15.7942, -47.8822], type: 'marker-blue' },   // Brasilia
+            { coords: [-8.0476, -34.8770], type: 'marker-purple' },  // Recife
+            { coords: [-12.9777, -38.5016], type: 'marker-blue' },   // Salvador
+            { coords: [-3.7172, -38.5434], type: 'marker-purple' },  // Fortaleza
+            { coords: [-3.1190, -60.0217], type: 'marker-blue' }     // Manaus
+        ];
+
+        hubs.forEach(hub => {
+            L.marker(hub.coords, {
+                icon: createPulsingIcon(hub.type)
+            }).addTo(map);
+        });
+
+    </script>
+</body>
+
+</html>
